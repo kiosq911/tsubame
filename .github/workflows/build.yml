@@ -1,5 +1,5 @@
 # Created: 2026-12-25
-# Updated: 2026-12-25 20:12
+# Updated: 2026-12-25 21:14
 # つばめかれんだー の配布用ビルド
 # 非公開の tsubame-dev を指定のタグで取り、iOS（署名なし IPA）と Android（APK）を作ってリリースに置く
 # 動かし方: gh workflow run build.yml -R kiosq911/tsubame -f tag=v0.1.2
@@ -25,9 +25,9 @@ concurrency:
 
 jobs:
   ios:
-    # macOS 26 の機械（Xcode 26.6 が既定）。macos-15 の Xcode は 26.3 までで、
-    # expo-modules-jsi 58.0.21 以降の Swift が data race エラーになる（26.2・26.3 で確認）
-    runs-on: macos-26
+    # macos-26 は runner が割り当てられず15分で取り消しになることが続いた（2026-12-25 に3回）。
+    # いつでも空いている macos-15（Xcode 26.3）を使い、下の「Swift の言語モードを緩める」で通す
+    runs-on: macos-15
     timeout-minutes: 60
     steps:
       - name: 開発リポを取る
@@ -49,10 +49,19 @@ jobs:
         run: npm ci
 
       - name: Xcode の版を決める
-        # 数独・kakera と同じく、いちばん新しい Xcode を使う
         run: |
-          sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+          sudo xcode-select -s /Applications/Xcode_26.3.app/Contents/Developer
           xcodebuild -version
+
+      - name: Swift の言語モードを緩める（expo-modules-jsi だけ）
+        # expo-modules-jsi 58.0.21 以降は Xcode 26.3 以前で「sending 'slot' risks causing data races」のエラーになる。
+        # Swift 5 の言語モードにすると同じ指摘が警告になって通る（新しい Xcode では元から通る）
+        working-directory: app
+        run: |
+          PKG=node_modules/expo-modules-jsi/apple/Package.swift
+          sed -i '' 's/swiftLanguageModes: \[\.v6\]/swiftLanguageModes: [.v5]/' "$PKG"
+          grep -n "swiftLanguageModes" "$PKG"
+          grep -q "swiftLanguageModes: \[.v5\]" "$PKG"
 
       - name: iOS のプロジェクトを作る（pod install 込み）
         working-directory: app
