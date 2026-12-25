@@ -16,6 +16,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "0.1.9",
+          "buildVersion": "1",
+          "date": "2026-12-25T16:35:33.754Z",
+          "localizedDescription": "\n### Added\n- 予定を足す: 日の欄の「＋」、空き時間の札、時刻の軸の何も無い所を押すと、端末のカレンダーの画面（OS のもの）が時刻入りで開く。どのカレンダーに入れるかもそこで選ぶ\n- 端末の予定を押すと、端末のカレンダーの画面で開く（見る・直す・消す）\n- 足した・直した後と、他のアプリから戻ってきたときに予定を読み直す",
+          "downloadURL": "https://github.com/kiosq911/tsubame/releases/download/v0.1.9/tsubame-v0.1.9.ipa",
+          "size": 11810516,
+          "minOSVersion": "16.4"
+        },
+        {
           "version": "0.1.6",
           "buildVersion": "1",
           "date": "2026-12-25T13:46:15.241Z",
@@ -57,11 +66,11 @@
         }
       ],
       "screenshotURLs": [],
-      "version": "0.1.6",
-      "versionDate": "2026-12-25T13:46:15.241Z",
-      "versionDescription": "\n### Fixed\n- 配布の iOS ビルドを Intel の macOS 26（`macos-26-intel`、Xcode 26.6）で回す。arm64 の Mac（`macos-15`・`macos-26`）は GitHub の容量不足で runner が付かず、15分で取り消しになることが続いた",
-      "downloadURL": "https://github.com/kiosq911/tsubame/releases/download/v0.1.6/tsubame-v0.1.6.ipa",
-      "size": 11787670
+      "version": "0.1.9",
+      "versionDate": "2026-12-25T16:35:33.754Z",
+      "versionDescription": "\n### Added\n- 予定を足す: 日の欄の「＋」、空き時間の札、時刻の軸の何も無い所を押すと、端末のカレンダーの画面（OS のもの）が時刻入りで開く。どのカレンダーに入れるかもそこで選ぶ\n- 端末の予定を押すと、端末のカレンダーの画面で開く（見る・直す・消す）\n- 足した・直した後と、他のアプリから戻ってきたときに予定を読み直す",
+      "downloadURL": "https://github.com/kiosq911/tsubame/releases/download/v0.1.9/tsubame-v0.1.9.ipa",
+      "size": 11810516
     }
   ],
   "news": []
