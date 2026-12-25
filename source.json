@@ -16,6 +16,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "0.1.6",
+          "buildVersion": "1",
+          "date": "2026-12-25T13:46:15.241Z",
+          "localizedDescription": "\n### Fixed\n- 配布の iOS ビルドを Intel の macOS 26（`macos-26-intel`、Xcode 26.6）で回す。arm64 の Mac（`macos-15`・`macos-26`）は GitHub の容量不足で runner が付かず、15分で取り消しになることが続いた",
+          "downloadURL": "https://github.com/kiosq911/tsubame/releases/download/v0.1.6/tsubame-v0.1.6.ipa",
+          "size": 11787670,
+          "minOSVersion": "16.4"
+        },
+        {
           "version": "0.1.5",
           "buildVersion": "1",
           "date": "2026-12-25T13:12:49.177Z",
@@ -48,11 +57,11 @@
         }
       ],
       "screenshotURLs": [],
-      "version": "0.1.5",
-      "versionDate": "2026-12-25T13:12:49.177Z",
-      "versionDescription": "\n### Fixed\n- 配布の iOS ビルドが通るようにした: macOS 26 の機械と最新の Xcode（26.6）でビルドする。Xcode 26.2・26.3 では expo-modules-jsi が Swift の data race エラーになる\n- 配布の Android ビルド: Gradle のプラグインが一時的に引けないときに1回やり直す\n- 配布の source.json: 対応 iOS を実際の IPA に合わせて 16.4 以上にした",
-      "downloadURL": "https://github.com/kiosq911/tsubame/releases/download/v0.1.5/tsubame-v0.1.5.ipa",
-      "size": 11787669
+      "version": "0.1.6",
+      "versionDate": "2026-12-25T13:46:15.241Z",
+      "versionDescription": "\n### Fixed\n- 配布の iOS ビルドを Intel の macOS 26（`macos-26-intel`、Xcode 26.6）で回す。arm64 の Mac（`macos-15`・`macos-26`）は GitHub の容量不足で runner が付かず、15分で取り消しになることが続いた",
+      "downloadURL": "https://github.com/kiosq911/tsubame/releases/download/v0.1.6/tsubame-v0.1.6.ipa",
+      "size": 11787670
     }
   ],
   "news": []
