@@ -1,5 +1,5 @@
 # Created: 2026-12-25
-# Updated: 2026-12-25 19:41
+# Updated: 2026-12-25 19:55
 # つばめかれんだー の配布用ビルド
 # 非公開の tsubame-dev を指定のタグで取り、iOS（署名なし IPA）と Android（APK）を作ってリリースに置く
 # 動かし方: gh workflow run build.yml -R kiosq911/tsubame -f tag=v0.1.2
@@ -25,7 +25,9 @@ concurrency:
 
 jobs:
   ios:
-    runs-on: macos-15
+    # macOS 26 の機械（Xcode 26.6 が既定）。macos-15 の Xcode は 26.3 までで、
+    # expo-modules-jsi 58.0.21 以降の Swift が data race エラーになる（26.2・26.3 で確認）
+    runs-on: macos-26
     timeout-minutes: 60
     steps:
       - name: 開発リポを取る
@@ -46,15 +48,15 @@ jobs:
         working-directory: app
         run: npm ci
 
+      - name: Xcode の版を決める
+        # 数独・kakera と同じく、いちばん新しい Xcode を使う
+        run: |
+          sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+          xcodebuild -version
+
       - name: iOS のプロジェクトを作る（pod install 込み）
         working-directory: app
         run: npx expo prebuild --platform ios --clean
-
-      - name: Xcode の版を決める
-        # 26.3 は expo-modules-jsi（SDK 58）で Swift の data race エラーになる。swift-tools 6.2 が要るので 26 系の 26.2 に固定
-        run: |
-          sudo xcode-select -s /Applications/Xcode_26.2.app/Contents/Developer
-          xcodebuild -version
 
       - name: 署名なしでビルドする
         working-directory: app/ios
@@ -68,7 +70,8 @@ jobs:
             -sdk iphoneos \
             -destination 'generic/platform=iOS' \
             -archivePath "$RUNNER_TEMP/tsubame.xcarchive" \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" AD_HOC_CODE_SIGNING_ALLOWED=YES \
+            COMPILER_INDEX_STORE_ENABLE=NO \
             archive > "$RUNNER_TEMP/xcodebuild.log" 2>&1; then
             echo "::group::error の行"
             grep -n -E "error:|fatal|Command .* failed|exit code" "$RUNNER_TEMP/xcodebuild.log" | head -n 80 || true
