@@ -52,7 +52,7 @@ app.versions.unshift({
   localizedDescription: notes,
   downloadURL: ipaUrl,
   size,
-  minOSVersion: '15.1',
+  minOSVersion: '16.4',
 });
 
 // SideStore が読む、app 直下の「最新の版」

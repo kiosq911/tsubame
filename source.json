@@ -22,7 +22,7 @@
           "localizedDescription": "\n### Added\n- 日本の祝日を計算で出す（振替休日・国民の休日を含む。外のデータを使わない）。月の格子では日曜と同じ赤、日の予定の欄には祝日の名前\n\n### Changed\n- 月をめくると、選ぶ日も合わせて動く（今月なら今日、他の月なら1日）\n\n### Fixed\n- 配布リポの iOS ビルド: いちばん新しい Xcode を選ぶ。失敗したら error の行を出し、全部のログを残す",
           "downloadURL": "https://github.com/kiosq911/tsubame/releases/download/v0.1.4/tsubame-v0.1.4.ipa",
           "size": 11787677,
-          "minOSVersion": "15.1"
+          "minOSVersion": "16.4"
         }
       ],
       "appPermissions": {
