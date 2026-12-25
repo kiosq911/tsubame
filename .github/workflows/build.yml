@@ -1,5 +1,5 @@
 # Created: 2026-12-25
-# Updated: 2026-12-25 19:29
+# Updated: 2026-12-25 19:41
 # つばめかれんだー の配布用ビルド
 # 非公開の tsubame-dev を指定のタグで取り、iOS（署名なし IPA）と Android（APK）を作ってリリースに置く
 # 動かし方: gh workflow run build.yml -R kiosq911/tsubame -f tag=v0.1.2
@@ -50,11 +50,10 @@ jobs:
         working-directory: app
         run: npx expo prebuild --platform ios --clean
 
-      - name: Xcode をいちばん新しい版にする
+      - name: Xcode の版を決める
+        # 26.3 は expo-modules-jsi（SDK 58）で Swift の data race エラーになる。swift-tools 6.2 が要るので 26 系の 26.2 に固定
         run: |
-          ls -d /Applications/Xcode*.app || true
-          XCODE=$(ls -d /Applications/Xcode_*.app | grep -v -i beta | sort -V | tail -n 1)
-          sudo xcode-select -s "$XCODE/Contents/Developer"
+          sudo xcode-select -s /Applications/Xcode_26.2.app/Contents/Developer
           xcodebuild -version
 
       - name: 署名なしでビルドする
