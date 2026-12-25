@@ -1,5 +1,5 @@
 # Created: 2026-12-25
-# Updated: 2026-12-25 19:55
+# Updated: 2026-12-25 20:12
 # つばめかれんだー の配布用ビルド
 # 非公開の tsubame-dev を指定のタグで取り、iOS（署名なし IPA）と Android（APK）を作ってリリースに置く
 # 動かし方: gh workflow run build.yml -R kiosq911/tsubame -f tag=v0.1.2
@@ -137,7 +137,8 @@ jobs:
 
       - name: APK を作る（デバッグ鍵で署名。手で入れる用）
         working-directory: app/android
-        run: ./gradlew assembleRelease --no-daemon
+        # Gradle のプラグイン置き場が一時的に引けないことがある（foojay が見つからない）ので、1回だけやり直す
+        run: ./gradlew assembleRelease --no-daemon || (sleep 30 && ./gradlew assembleRelease --no-daemon --refresh-dependencies)
 
       - name: 名前を付ける
         run: cp app/android/app/build/outputs/apk/release/app-release.apk "tsubame-${{ inputs.tag }}.apk"
