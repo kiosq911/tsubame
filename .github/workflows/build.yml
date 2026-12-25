@@ -1,0 +1,181 @@
+# Created: 2026-12-25
+# Updated: 2026-12-25 19:18
+# つばめかれんだー の配布用ビルド
+# 非公開の tsubame-dev を指定のタグで取り、iOS（署名なし IPA）と Android（APK）を作ってリリースに置く
+# 動かし方: gh workflow run build.yml -R kiosq911/tsubame -f tag=v0.1.2
+name: build
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'tsubame-dev のタグ（例: v0.1.2）'
+        required: true
+      notes:
+        description: 'リリースの説明（空なら tsubame-dev の CHANGELOG の該当の版）'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ inputs.tag }}
+  cancel-in-progress: true
+
+jobs:
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - name: 開発リポを取る
+        uses: actions/checkout@v4
+        with:
+          repository: kiosq911/tsubame-dev
+          ref: ${{ inputs.tag }}
+          ssh-key: ${{ secrets.DEV_REPO_KEY }}
+          path: app
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: 依存を入れる
+        working-directory: app
+        run: npm ci
+
+      - name: iOS のプロジェクトを作る（pod install 込み）
+        working-directory: app
+        run: npx expo prebuild --platform ios --clean
+
+      - name: 署名なしでビルドする
+        working-directory: app/ios
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -workspace tsubame.xcworkspace \
+            -scheme tsubame \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/tsubame.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            archive | tail -n 40
+
+      - name: IPA に包む（SideStore が署名する）
+        run: |
+          cd "$RUNNER_TEMP"
+          mkdir -p Payload
+          cp -R tsubame.xcarchive/Products/Applications/*.app Payload/
+          zip -qry "tsubame-${{ inputs.tag }}.ipa" Payload
+          ls -l "tsubame-${{ inputs.tag }}.ipa"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ipa
+          path: ${{ runner.temp }}/tsubame-${{ inputs.tag }}.ipa
+          retention-days: 7
+
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: 開発リポを取る
+        uses: actions/checkout@v4
+        with:
+          repository: kiosq911/tsubame-dev
+          ref: ${{ inputs.tag }}
+          ssh-key: ${{ secrets.DEV_REPO_KEY }}
+          path: app
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: 依存を入れる
+        working-directory: app
+        run: npm ci
+
+      - name: Android のプロジェクトを作る
+        working-directory: app
+        run: npx expo prebuild --platform android --clean
+
+      - name: APK を作る（デバッグ鍵で署名。手で入れる用）
+        working-directory: app/android
+        run: ./gradlew assembleRelease --no-daemon
+
+      - name: 名前を付ける
+        run: cp app/android/app/build/outputs/apk/release/app-release.apk "tsubame-${{ inputs.tag }}.apk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: tsubame-${{ inputs.tag }}.apk
+          retention-days: 7
+
+  release:
+    needs: [ios, android]
+    runs-on: ubuntu-latest
+    steps:
+      - name: 配布リポを取る
+        uses: actions/checkout@v4
+
+      - name: 開発リポの CHANGELOG を取る（説明に使う）
+        uses: actions/checkout@v4
+        with:
+          repository: kiosq911/tsubame-dev
+          ref: ${{ inputs.tag }}
+          ssh-key: ${{ secrets.DEV_REPO_KEY }}
+          path: app
+          sparse-checkout: CHANGELOG.md
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: 説明を決める
+        id: notes
+        env:
+          INPUT_NOTES: ${{ inputs.notes }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          if [ -n "$INPUT_NOTES" ]; then
+            printf '%s\n' "$INPUT_NOTES" > notes.md
+          else
+            # CHANGELOG の「## [vX.Y.Z]」から次の「## [」の手前までを抜き出す
+            awk -v tag="## [$TAG]" 'index($0, tag)==1 {on=1; next} /^## \[/ {if (on) exit} on' app/CHANGELOG.md > notes.md
+          fi
+          [ -s notes.md ] || echo "$TAG" > notes.md
+          cat notes.md
+
+      - name: リリースを作る（同じタグがあれば作り直す）
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          gh release delete "$TAG" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "$TAG" dist/*.ipa dist/*.apk --title "つばめかれんだー $TAG" --notes-file notes.md --latest
+
+      - name: source.json に足して push する
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          IPA=$(ls dist/*.ipa)
+          URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/$(basename "$IPA")"
+          node scripts/update-source.mjs "$TAG" "$IPA" "$URL" "$(cat notes.md)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add source.json
+          git commit -m "source.json に $TAG を追加" || exit 0
+          git push
