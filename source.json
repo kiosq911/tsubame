@@ -4,6 +4,47 @@
   "sourceURL": "https://raw.githubusercontent.com/kiosq911/tsubame/main/source.json",
   "subtitle": "予定を重ねるカレンダーの開発版",
   "website": "https://github.com/kiosq911/tsubame",
-  "apps": [],
+  "apps": [
+    {
+      "name": "つばめかれんだー",
+      "bundleIdentifier": "com.kiosq911.tsubame",
+      "developerName": "kiosq911",
+      "subtitle": "予定を重ねるカレンダー",
+      "localizedDescription": "仕事・私用・シフトなど別々の予定を、1つの画面に重ねて見るカレンダーです。開発中の版です。",
+      "iconURL": "https://raw.githubusercontent.com/kiosq911/tsubame/main/icon.png",
+      "tintColor": "1B1F3B",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "0.1.4",
+          "buildVersion": "1",
+          "date": "2026-12-25T11:37:33.757Z",
+          "localizedDescription": "\n### Added\n- 日本の祝日を計算で出す（振替休日・国民の休日を含む。外のデータを使わない）。月の格子では日曜と同じ赤、日の予定の欄には祝日の名前\n\n### Changed\n- 月をめくると、選ぶ日も合わせて動く（今月なら今日、他の月なら1日）\n\n### Fixed\n- 配布リポの iOS ビルド: いちばん新しい Xcode を選ぶ。失敗したら error の行を出し、全部のログを残す",
+          "downloadURL": "https://github.com/kiosq911/tsubame/releases/download/v0.1.4/tsubame-v0.1.4.ipa",
+          "size": 11787677,
+          "minOSVersion": "15.1"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSCalendarsUsageDescription": "仕事とプライベートの予定を1つの画面に重ねて見るため、カレンダーを読みます。",
+          "NSCalendarsFullAccessUsageDescription": "仕事とプライベートの予定を1つの画面に重ねて見るため、カレンダーを読みます。"
+        }
+      },
+      "permissions": [
+        {
+          "type": "calendars",
+          "usageDescription": "仕事とプライベートの予定を1つの画面に重ねて見るため、カレンダーを読みます。"
+        }
+      ],
+      "screenshotURLs": [],
+      "version": "0.1.4",
+      "versionDate": "2026-12-25T11:37:33.757Z",
+      "versionDescription": "\n### Added\n- 日本の祝日を計算で出す（振替休日・国民の休日を含む。外のデータを使わない）。月の格子では日曜と同じ赤、日の予定の欄には祝日の名前\n\n### Changed\n- 月をめくると、選ぶ日も合わせて動く（今月なら今日、他の月なら1日）\n\n### Fixed\n- 配布リポの iOS ビルド: いちばん新しい Xcode を選ぶ。失敗したら error の行を出し、全部のログを残す",
+      "downloadURL": "https://github.com/kiosq911/tsubame/releases/download/v0.1.4/tsubame-v0.1.4.ipa",
+      "size": 11787677
+    }
+  ],
   "news": []
 }
