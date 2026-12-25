@@ -1,5 +1,5 @@
 # Created: 2026-12-25
-# Updated: 2026-12-25 19:18
+# Updated: 2026-12-25 19:29
 # つばめかれんだー の配布用ビルド
 # 非公開の tsubame-dev を指定のタグで取り、iOS（署名なし IPA）と Android（APK）を作ってリリースに置く
 # 動かし方: gh workflow run build.yml -R kiosq911/tsubame -f tag=v0.1.2
@@ -50,11 +50,19 @@ jobs:
         working-directory: app
         run: npx expo prebuild --platform ios --clean
 
+      - name: Xcode をいちばん新しい版にする
+        run: |
+          ls -d /Applications/Xcode*.app || true
+          XCODE=$(ls -d /Applications/Xcode_*.app | grep -v -i beta | sort -V | tail -n 1)
+          sudo xcode-select -s "$XCODE/Contents/Developer"
+          xcodebuild -version
+
       - name: 署名なしでビルドする
         working-directory: app/ios
         run: |
           set -o pipefail
-          xcodebuild \
+          # 全部のログはファイルに残し、失敗したら error の行と末尾を出す（tail だけでは原因が切れる）
+          if ! xcodebuild \
             -workspace tsubame.xcworkspace \
             -scheme tsubame \
             -configuration Release \
@@ -62,7 +70,23 @@ jobs:
             -destination 'generic/platform=iOS' \
             -archivePath "$RUNNER_TEMP/tsubame.xcarchive" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
-            archive | tail -n 40
+            archive > "$RUNNER_TEMP/xcodebuild.log" 2>&1; then
+            echo "::group::error の行"
+            grep -n -E "error:|fatal|Command .* failed|exit code" "$RUNNER_TEMP/xcodebuild.log" | head -n 80 || true
+            echo "::endgroup::"
+            tail -n 120 "$RUNNER_TEMP/xcodebuild.log"
+            exit 1
+          fi
+          tail -n 20 "$RUNNER_TEMP/xcodebuild.log"
+
+      - name: ビルドのログを残す
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcodebuild-log
+          path: ${{ runner.temp }}/xcodebuild.log
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: IPA に包む（SideStore が署名する）
         run: |
