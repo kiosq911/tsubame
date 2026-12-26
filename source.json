@@ -16,6 +16,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "0.1.11",
+          "buildVersion": "1",
+          "date": "2026-12-26T10:29:33.077Z",
+          "localizedDescription": "\n### Added\n- 移動の時間が足りないかもを知らせる（3本柱の3つ目「移動時間」の第1歩）。場所の違う予定が続くのに、間が「移動の余裕」より短いと日の欄に出す。余裕は設定 → 表示で 見ない／15分／30分／60分（初めは30分）。地図で道のりを測るのはこの先の版\n\n### Fixed\n- `src/app/index.tsx` の書き方（引用符・折り返し）を他のファイルと揃えた（v0.1.10 で整形の道具を設定なしで回して崩していた）",
+          "downloadURL": "https://github.com/kiosq911/tsubame/releases/download/v0.1.11/tsubame-v0.1.11.ipa",
+          "size": 11820395,
+          "minOSVersion": "16.4"
+        },
+        {
           "version": "0.1.10",
           "buildVersion": "1",
           "date": "2026-12-26T09:49:19.464Z",
@@ -75,11 +84,11 @@
         }
       ],
       "screenshotURLs": [],
-      "version": "0.1.10",
-      "versionDate": "2026-12-26T09:49:19.464Z",
-      "versionDescription": "\n### Added\n- 週の画面（上の「月／週」で切り替え。選んだ方を覚える）。7日を時刻の軸で横に並べ、仕事・私用を色で、シフトを各日の左端の帯で、重なった時間を赤い帯で出す。‹ › とスワイプで1週ずつめくる\n\n### Changed\n- 配布リポのビルドで使う GitHub Actions を Node 24 対応の版に上げた（checkout v7・setup-node v7・setup-java v6・upload-artifact v7・download-artifact v8）",
-      "downloadURL": "https://github.com/kiosq911/tsubame/releases/download/v0.1.10/tsubame-v0.1.10.ipa",
-      "size": 11817786
+      "version": "0.1.11",
+      "versionDate": "2026-12-26T10:29:33.077Z",
+      "versionDescription": "\n### Added\n- 移動の時間が足りないかもを知らせる（3本柱の3つ目「移動時間」の第1歩）。場所の違う予定が続くのに、間が「移動の余裕」より短いと日の欄に出す。余裕は設定 → 表示で 見ない／15分／30分／60分（初めは30分）。地図で道のりを測るのはこの先の版\n\n### Fixed\n- `src/app/index.tsx` の書き方（引用符・折り返し）を他のファイルと揃えた（v0.1.10 で整形の道具を設定なしで回して崩していた）",
+      "downloadURL": "https://github.com/kiosq911/tsubame/releases/download/v0.1.11/tsubame-v0.1.11.ipa",
+      "size": 11820395
     }
   ],
   "news": []
