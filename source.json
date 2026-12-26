@@ -16,6 +16,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "0.1.20",
+          "buildVersion": "1",
+          "date": "2026-12-26T15:41:04.112Z",
+          "localizedDescription": "\n### Fixed\n- 層のチップが4つ（仕事・私用・授業・シフト）並ぶと、幅の狭い iPhone（375pt）で「設定」が右端で切れていた。チップを少し詰め、それでも足りない幅（320pt）では2段に折り返す",
+          "downloadURL": "https://github.com/kiosq911/tsubame/releases/download/v0.1.20/tsubame-v0.1.20.ipa",
+          "size": 11855509,
+          "minOSVersion": "16.4"
+        },
+        {
           "version": "0.1.13",
           "buildVersion": "1",
           "date": "2026-12-26T15:01:45.849Z",
@@ -102,11 +111,11 @@
         }
       ],
       "screenshotURLs": [],
-      "version": "0.1.13",
-      "versionDate": "2026-12-26T15:01:45.849Z",
-      "versionDescription": "\n### Added\n- 大学の時間割（3本柱の2つ目「くり返し」の2つ目）。設定 → 大学の時間割で、曜日×時限の表の枠を押して授業の名前と教室を入れる。学期の間の毎週、「授業」の層として月・週・日の画面に重なる。重なり・移動の時間・今日のひと目にも効く\n- 学期は「前期／後期」で一気に入れ、1日・1週ずつ直せる。祝日は休み（切り替えられる）。時限の時間は5分ずつ直せて、時限を足す・消すもできる（初めは90分授業の6限）\n- 日の欄で授業を押すと、その日だけ休講にする。休講は日の欄の下に「休講」として出て、押すと戻る\n\n### Changed\n- 月の格子では、毎週同じ授業を後ろに回し、その日だけの予定を先に見せる",
-      "downloadURL": "https://github.com/kiosq911/tsubame/releases/download/v0.1.13/tsubame-v0.1.13.ipa",
-      "size": 11839991
+      "version": "0.1.20",
+      "versionDate": "2026-12-26T15:41:04.112Z",
+      "versionDescription": "\n### Fixed\n- 層のチップが4つ（仕事・私用・授業・シフト）並ぶと、幅の狭い iPhone（375pt）で「設定」が右端で切れていた。チップを少し詰め、それでも足りない幅（320pt）では2段に折り返す",
+      "downloadURL": "https://github.com/kiosq911/tsubame/releases/download/v0.1.20/tsubame-v0.1.20.ipa",
+      "size": 11855509
     }
   ],
   "news": []
