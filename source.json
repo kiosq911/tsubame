@@ -16,6 +16,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "0.1.29",
+          "buildVersion": "1",
+          "date": "2026-12-30T10:22:59.118Z",
+          "localizedDescription": "\n### Added\n- 「今日のひと目」に、勤務が2日以上続くときは「3連勤目（全5日）」を出す（`workStreak`・試験を1本足した）。前後60日までたどる",
+          "downloadURL": "https://github.com/kiosq911/tsubame/releases/download/v0.1.29/tsubame-v0.1.29.ipa",
+          "size": 9910815,
+          "minOSVersion": "16.4"
+        },
+        {
           "version": "0.1.24",
           "buildVersion": "1",
           "date": "2026-12-29T13:17:22.269Z",
@@ -120,11 +129,11 @@
         }
       ],
       "screenshotURLs": [],
-      "version": "0.1.24",
-      "versionDate": "2026-12-29T13:17:22.269Z",
-      "versionDescription": "\n### Added\n- 設定 → シフトに「締め日」（末日・1〜28日）。15日締めなら 11/16〜12/15 を「12月分の勤務」として数える\n- 深夜（22時〜5時）を 25% 増しで見込み額に入れる（切り替えられる）。まとめに「うち深夜 n時間」を出す\n- 「この月の勤務」に今年の合計（時間・見込み額）。並びの1日目より前は数えない",
-      "downloadURL": "https://github.com/kiosq911/tsubame/releases/download/v0.1.24/tsubame-v0.1.24.ipa",
-      "size": 9876131
+      "version": "0.1.29",
+      "versionDate": "2026-12-30T10:22:59.118Z",
+      "versionDescription": "\n### Added\n- 「今日のひと目」に、勤務が2日以上続くときは「3連勤目（全5日）」を出す（`workStreak`・試験を1本足した）。前後60日までたどる",
+      "downloadURL": "https://github.com/kiosq911/tsubame/releases/download/v0.1.29/tsubame-v0.1.29.ipa",
+      "size": 9910815
     }
   ],
   "news": []
