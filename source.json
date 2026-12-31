@@ -16,6 +16,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "0.1.39",
+          "buildVersion": "1",
+          "date": "2026-12-31T08:26:43.352Z",
+          "localizedDescription": "\n### Added\n- 週の表示の見出しに、ISO 週番号を出す（例: 「2026  12/27–1/2・第53週」）。`isoWeek` を足し、年の境目の試験を1本足した",
+          "downloadURL": "https://github.com/kiosq911/tsubame/releases/download/v0.1.39/tsubame-v0.1.39.ipa",
+          "size": 9912927,
+          "minOSVersion": "16.4"
+        },
+        {
           "version": "0.1.34",
           "buildVersion": "1",
           "date": "2026-12-30T20:18:08.575Z",
@@ -138,11 +147,11 @@
         }
       ],
       "screenshotURLs": [],
-      "version": "0.1.34",
-      "versionDate": "2026-12-30T20:18:08.575Z",
-      "versionDescription": "\n### Added\n- 月の勤務カードに「休み ◯日」を足した（期間の日数から働く日を引く。12月は 31日 − 23日 = 8日）",
-      "downloadURL": "https://github.com/kiosq911/tsubame/releases/download/v0.1.34/tsubame-v0.1.34.ipa",
-      "size": 9911996
+      "version": "0.1.39",
+      "versionDate": "2026-12-31T08:26:43.352Z",
+      "versionDescription": "\n### Added\n- 週の表示の見出しに、ISO 週番号を出す（例: 「2026  12/27–1/2・第53週」）。`isoWeek` を足し、年の境目の試験を1本足した",
+      "downloadURL": "https://github.com/kiosq911/tsubame/releases/download/v0.1.39/tsubame-v0.1.39.ipa",
+      "size": 9912927
     }
   ],
   "news": []
